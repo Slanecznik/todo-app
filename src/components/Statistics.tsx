@@ -1,25 +1,18 @@
-import { memo, useContext } from "react";
-import { TasksContext } from "../context/TasksContext";
+
+import { memo } from "react";
+
+import { useAppSelector } from "../app/hooks";
+
 import {
-    getTotalTasks,
-    getActiveTasks,
-    getCompletedTasks
-} from "../utils/taskUtils.ts";
+    selectTotalTasks,
+    selectActiveTasks,
+    selectCompletedTasks,
+} from "../features/tasks/tasksSelectors";
 
 export const Statistics = memo(function Statistics() {
-    const context = useContext(TasksContext);
-
-    if (!context) {
-        throw new Error(
-            "Statistics must be used within TasksContext.Provider"
-        );
-    }
-
-    const { tasks } = context;
-
-    const totalTasks = getTotalTasks(tasks);
-    const activeTasks = getActiveTasks(tasks);
-    const completedTasks = getCompletedTasks(tasks);
+    const totalTasks = useAppSelector(selectTotalTasks);
+    const activeTasks = useAppSelector(selectActiveTasks);
+    const completedTasks = useAppSelector(selectCompletedTasks);
 
     return (
         <div className="stats">
